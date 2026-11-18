@@ -1,0 +1,10 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: diq-event-schemas
+  description: Avro event schemas, CloudEvents contracts, and Apicurio compatibility checks
+spec:
+  type: library
+  lifecycle: experimental
+  owner: platform-team
+  system: disputeiq
