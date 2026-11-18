@@ -1,0 +1,33 @@
+plugins {
+    id 'com.diffplug.spotless' version '6.25.0'
+    id 'maven-publish'
+}
+
+group = 'io.disputeiq'
+version = '1.0.0-SNAPSHOT'
+
+apply from: rootProject.file('gradle/java-conventions.gradle')
+
+dependencies {
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.18.2'
+
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testImplementation 'org.assertj:assertj-core:3.26.3'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('processResources', Copy) {
+    from('schemas') {
+        include '**/*.avsc'
+        into 'avro'
+    }
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+        }
+    }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "record",
+  "name": "DisputeCaseStateChangedEvent",
+  "namespace": "io.disputeiq.events.v1",
+  "doc": "Emitted atomically via outbox when a dispute case transitions state.",
+  "fields": [
+    { "name": "eventId", "type": "string" },
+    { "name": "tenantId", "type": "string" },
+    { "name": "caseId", "type": "string" },
+    { "name": "previousState", "type": "string" },
+    { "name": "newState", "type": "string" },
+    { "name": "note", "type": ["null", "string"], "default": null },
+    { "name": "occurredAt", "type": "string" }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "record",
+  "name": "DisputeCaseFiledEvent",
+  "namespace": "io.disputeiq.events.v1",
+  "doc": "Emitted atomically via outbox when a dispute case is filed.",
+  "fields": [
+    { "name": "eventId", "type": "string" },
+    { "name": "tenantId", "type": "string" },
+    { "name": "caseId", "type": "string" },
+    { "name": "networkCaseId", "type": "string" },
+    { "name": "merchantName", "type": "string" },
+    { "name": "reasonCode", "type": "string" },
+    { "name": "amountCents", "type": "long" },
+    { "name": "currency", "type": "string" },
+    { "name": "state", "type": "string" },
+    { "name": "occurredAt", "type": "string" }
+  ]
+}

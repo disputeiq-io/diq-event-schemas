@@ -1,0 +1,16 @@
+{
+  "type": "record",
+  "name": "DocumentEvidencePresignedEvent",
+  "namespace": "io.disputeiq.events.v1",
+  "doc": "Emitted when an upload ticket is issued for dispute evidence.",
+  "fields": [
+    { "name": "eventId", "type": "string" },
+    { "name": "tenantId", "type": "string" },
+    { "name": "documentId", "type": "string" },
+    { "name": "caseId", "type": "string" },
+    { "name": "fileName", "type": "string" },
+    { "name": "documentType", "type": "string" },
+    { "name": "objectKey", "type": "string" },
+    { "name": "occurredAt", "type": "string" }
+  ]
+}

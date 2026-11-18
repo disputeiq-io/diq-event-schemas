@@ -1,0 +1,19 @@
+{
+  "type": "record",
+  "name": "DocumentEvidenceExtractedEvent",
+  "namespace": "io.disputeiq.events.v1",
+  "doc": "Emitted atomically via outbox after PAN/PII redaction and structured extraction.",
+  "fields": [
+    { "name": "eventId", "type": "string" },
+    { "name": "tenantId", "type": "string" },
+    { "name": "documentId", "type": "string" },
+    { "name": "caseId", "type": "string" },
+    { "name": "documentType", "type": "string" },
+    { "name": "objectKey", "type": "string" },
+    { "name": "redactedSummary", "type": "string" },
+    { "name": "maskedPanCount", "type": "int" },
+    { "name": "piiRedactedCount", "type": "int" },
+    { "name": "extractedFields", "type": { "type": "map", "values": "string" } },
+    { "name": "occurredAt", "type": "string" }
+  ]
+}
