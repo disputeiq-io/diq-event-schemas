@@ -1,0 +1,18 @@
+{
+  "type": "record",
+  "name": "AiRecommendationGeneratedEvent",
+  "namespace": "io.disputeiq.events.v1",
+  "doc": "Emitted atomically via outbox when a grounded representment recommendation passes citation and PII guardrails.",
+  "fields": [
+    { "name": "eventId", "type": "string" },
+    { "name": "tenantId", "type": "string" },
+    { "name": "recommendationId", "type": "string" },
+    { "name": "caseId", "type": "string" },
+    { "name": "decision", "type": "string" },
+    { "name": "confidenceScore", "type": "double" },
+    { "name": "groundednessScore", "type": "double" },
+    { "name": "citationRuleCodes", "type": { "type": "array", "items": "string" } },
+    { "name": "promptVersion", "type": "string" },
+    { "name": "occurredAt", "type": "string" }
+  ]
+}

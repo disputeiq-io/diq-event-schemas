@@ -30,6 +30,13 @@ class EventSchemaContractTest {
         assertSchemaMatchesRecord(
                 "/avro/document/document-evidence-extracted-v1.avsc",
                 DocumentEvidenceExtractedEvent.class);
+        assertSchemaMatchesRecord(
+                "/avro/knowledge/knowledge-source-ingested-v1.avsc",
+                KnowledgeSourceIngestedEvent.class);
+        assertSchemaMatchesRecord("/avro/ai/ai-case-triaged-v1.avsc", AiCaseTriagedEvent.class);
+        assertSchemaMatchesRecord(
+                "/avro/ai/ai-recommendation-generated-v1.avsc",
+                AiRecommendationGeneratedEvent.class);
     }
 
     @Test
@@ -121,6 +128,72 @@ class EventSchemaContractTest {
                                 objectMapper.writeValueAsString(extracted),
                                 DocumentEvidenceExtractedEvent.class))
                 .isEqualTo(extracted);
+
+        KnowledgeSourceIngestedEvent ingested =
+                new KnowledgeSourceIngestedEvent(
+                        "evt-6",
+                        "00000000-0000-0000-0000-000000000000",
+                        "chunk-1",
+                        "RULE-VISA-10.4-CE30",
+                        "10.4-CARD-ABSENT-FRAUD",
+                        "NETWORK_RULEBOOK",
+                        "sha256-abc",
+                        "2026-11-18T10:10:00Z");
+        AiCaseTriagedEvent triaged =
+                new AiCaseTriagedEvent(
+                        "evt-7",
+                        "11111111-1111-1111-1111-111111111111",
+                        "case-1",
+                        "10.4-CARD-ABSENT-FRAUD",
+                        "RECOMMEND_REPRESENTMENT",
+                        0.94,
+                        "triage-v1",
+                        "2026-11-18T10:11:00Z");
+        AiRecommendationGeneratedEvent recommended =
+                new AiRecommendationGeneratedEvent(
+                        "evt-8",
+                        "11111111-1111-1111-1111-111111111111",
+                        "rec-1",
+                        "case-1",
+                        "RECOMMEND_REPRESENTMENT",
+                        0.94,
+                        1.0,
+                        List.of("RULE-VISA-10.4-CE30"),
+                        "triage-v1",
+                        "2026-11-18T10:12:00Z");
+        AiRecommendationGeneratedEvent nullCitations =
+                new AiRecommendationGeneratedEvent(
+                        "evt-9",
+                        "11111111-1111-1111-1111-111111111111",
+                        "rec-2",
+                        "case-1",
+                        "ACCEPT_LIABILITY",
+                        0.8,
+                        1.0,
+                        null,
+                        "triage-v1",
+                        "2026-11-18T10:13:00Z");
+
+        assertThat(nullCitations.citationRuleCodes()).isEmpty();
+        assertThat(TopicNames.KNOWLEDGE_SOURCE_INGESTED_V1)
+                .isEqualTo("knowledge.source.ingested.v1");
+        assertThat(TopicNames.AI_CASE_TRIAGED_V1).isEqualTo("ai.case.triaged.v1");
+        assertThat(TopicNames.AI_RECOMMENDATION_GENERATED_V1)
+                .isEqualTo("ai.recommendation.generated.v1");
+        assertThat(
+                        objectMapper.readValue(
+                                objectMapper.writeValueAsString(ingested),
+                                KnowledgeSourceIngestedEvent.class))
+                .isEqualTo(ingested);
+        assertThat(
+                        objectMapper.readValue(
+                                objectMapper.writeValueAsString(triaged), AiCaseTriagedEvent.class))
+                .isEqualTo(triaged);
+        assertThat(
+                        objectMapper.readValue(
+                                objectMapper.writeValueAsString(recommended),
+                                AiRecommendationGeneratedEvent.class))
+                .isEqualTo(recommended);
     }
 
     private void assertSchemaMatchesRecord(String resourcePath, Class<? extends Record> recordType)

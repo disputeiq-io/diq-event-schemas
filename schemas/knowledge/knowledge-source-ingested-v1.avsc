@@ -1,0 +1,16 @@
+{
+  "type": "record",
+  "name": "KnowledgeSourceIngestedEvent",
+  "namespace": "io.disputeiq.events.v1",
+  "doc": "Emitted atomically via outbox when a policy or rulebook chunk is PII-redacted, embedded, and indexed.",
+  "fields": [
+    { "name": "eventId", "type": "string" },
+    { "name": "tenantId", "type": "string" },
+    { "name": "chunkId", "type": "string" },
+    { "name": "ruleCode", "type": "string" },
+    { "name": "reasonCode", "type": "string" },
+    { "name": "sourceType", "type": "string" },
+    { "name": "contentSha256", "type": "string" },
+    { "name": "occurredAt", "type": "string" }
+  ]
+}

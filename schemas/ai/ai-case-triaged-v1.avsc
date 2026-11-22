@@ -1,0 +1,16 @@
+{
+  "type": "record",
+  "name": "AiCaseTriagedEvent",
+  "namespace": "io.disputeiq.events.v1",
+  "doc": "Emitted atomically via outbox when the LangGraph4j triage workflow classifies a dispute case.",
+  "fields": [
+    { "name": "eventId", "type": "string" },
+    { "name": "tenantId", "type": "string" },
+    { "name": "caseId", "type": "string" },
+    { "name": "reasonCode", "type": "string" },
+    { "name": "decision", "type": "string" },
+    { "name": "confidenceScore", "type": "double" },
+    { "name": "promptVersion", "type": "string" },
+    { "name": "occurredAt", "type": "string" }
+  ]
+}
