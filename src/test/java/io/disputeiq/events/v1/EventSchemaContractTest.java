@@ -54,7 +54,7 @@ class EventSchemaContractTest {
                         "evt-1",
                         "11111111-1111-1111-1111-111111111111",
                         "case-1",
-                        "VROL-9001",
+                        "CN-9001",
                         "Apex Electronics",
                         "10.4",
                         49900L,
@@ -134,7 +134,7 @@ class EventSchemaContractTest {
                         "evt-6",
                         "00000000-0000-0000-0000-000000000000",
                         "chunk-1",
-                        "RULE-VISA-10.4-CE30",
+                        "RULE-CN-10.4-CE30",
                         "10.4-CARD-ABSENT-FRAUD",
                         "NETWORK_RULEBOOK",
                         "sha256-abc",
@@ -158,7 +158,7 @@ class EventSchemaContractTest {
                         "RECOMMEND_REPRESENTMENT",
                         0.94,
                         1.0,
-                        List.of("RULE-VISA-10.4-CE30"),
+                        List.of("RULE-CN-10.4-CE30"),
                         "triage-v1",
                         "2026-11-18T10:12:00Z");
         AiRecommendationGeneratedEvent nullCitations =
